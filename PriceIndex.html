@@ -1,0 +1,582 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;AG Tire Pricing Dashboard (Editable) — Market vs Our CIF&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Chart.js --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0b1220; --card:#0f1a2e; --text:#e8eefc; --muted:#a9b7d6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--line:#223154; --soft:rgba(255,255,255,.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--ok:#3ddc97; --warn:#ffcc66; --bad:#ff6b6b;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(1200px 600px at 20% 0%, rgba(122,162,255,.18), transparent 55%),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>radial-gradient(900px 500px at 80% 10%, rgba(61,220,151,.12), transparent 60%),</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap{max-width:1200px; margin:0 auto; padding:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title h1{margin:0; font-size:18px; letter-spacing:.2px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title p{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.45}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding:8px 10px; border-radius:999px; font-size:12px; cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill.active{outline:2px solid rgba(122,162,255,.35)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.select{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding:8px 10px; border-radius:10px; font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:grid; grid-template-columns: 1fr; gap:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (min-width: 980px){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid{ grid-template-columns: 1.2fr .8fr; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid var(--line);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius:16px; padding:12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 30px rgba(0,0,0,.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card h2{margin:0 0 8px; font-size:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card p{margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.45}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.canvas-wrap{height:420px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.canvas-wrap.tall{height:520px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>canvas{width:100% !important; height:100% !important;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.mini{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:grid; grid-template-columns: 1fr; gap:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpis{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:grid; grid-template-columns: 1fr 1fr; gap:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid var(--line); background:rgba(255,255,255,.03);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius:14px; padding:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi .label{color:var(--muted); font-size:11px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.kpi .value{font-size:16px; margin-top:4px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>table{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width:100%; border-collapse:collapse; font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid var(--line); border-radius:12px; overflow:hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th, td{padding:8px 10px; border-bottom:1px solid rgba(255,255,255,.06)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>th{background:rgba(255,255,255,.04); text-align:left; color:var(--muted); font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tr:last-child td{border-bottom:none}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.b-ok{border-color:rgba(61,220,151,.35)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.b-warn{border-color:rgba(255,204,102,.35)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.b-bad{border-color:rgba(255,107,107,.35)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.footer-note{margin-top:10px; color:var(--muted); font-size:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;AG Tire Pricing Dashboard — Market Dealer Net vs Our CIF&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Edit the data arrays at the top of the script, refresh, and your charts + summary update automatically.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Dealer margin assumption for retail: &lt;b&gt;25%&lt;/b&gt; (Retail ≈ DealerNet / 0.75).</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="tabBand" class="pill active" type="button"&gt;Market Band + Our CIF&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="tabScatter" class="pill" type="button"&gt;All Competitor Points&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;select id="viewSelect" class="select" title="View"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="ALL"&gt;All sizes&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="REAR"&gt;Rear tractor (TR70)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="FRONT"&gt;Front tractor (TR68)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;option value="TRAILER"&gt;Trailer / Implement&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button id="exportBtn" class="pill" type="button"&gt;Export PNG&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="chartTitle"&gt;Market band (min–max dealer net) with Our CIF overlay&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="canvas-wrap tall"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;canvas id="mainChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="footer-note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Tip: The “band” is min→max dealer net from all competitor listings you entered. The dot is your CIF.</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mini"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Quick KPIs&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="kpis"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Sizes shown&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="kpiCount"&gt;–&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Avg margin vs Market MIN&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="kpiMargin"&gt;–&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Tight sizes (≤ 15%)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="kpiTight"&gt;–&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="kpi"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="label"&gt;Comfortable (≥ 25%)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="value" id="kpiComfort"&gt;–&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p style="margin-top:10px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Margin definition used here: &lt;b&gt;(MarketMin − OurCIF) / MarketMin&lt;/b&gt;.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Decision table (auto)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="overflow:auto; max-height:360px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Size&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Group&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Market Min&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Market Max&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Our CIF&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;th&gt;Margin vs Min&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;tbody id="tableBody"&gt;&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="footer-note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Color bands: &lt;span class="badge b-ok"&gt;≥ 25%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="badge b-warn"&gt;15–25%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="badge b-bad"&gt;≤ 15%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* =========================================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>EDIT HERE (THIS IS YOUR LONG-TERM, EDITABLE DATA LAYER)</p>
+<p class="p1"><span class="Apple-converted-space">   </span>========================================================= */</p>
+<p class="p2"><br></p>
+<p class="p1">/** Your costs (CIF Charleston) */</p>
+<p class="p1">const ourCosts = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Rear (TR70)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "16.9-30", ply: "8PR", group: "REAR", pattern: "TR70", cif: 390.87 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "11.2-24", ply: "8PR", group: "REAR", pattern: "TR70", cif: 216.35 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "18.4-30", ply: "14PR", group: "REAR", pattern: "TR70", cif: 549.07 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "12.4-28", ply: "8PR", group: "REAR", pattern: "TR70", cif: 246.89 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "14.9-28", ply: "8PR", group: "REAR", pattern: "TR70", cif: 338.05 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "13.6-28", ply: "8PR", group: "REAR", pattern: "TR70", cif: 273.89 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "18.4-30", ply: "8PR", group: "REAR", pattern: "TR70", cif: 459.73 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "9.5-24",<span class="Apple-converted-space">  </span>ply: "8PR", group: "REAR", pattern: "TR70", cif: 195.30 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Front (TR68)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "6.00-16", ply: "8PR", group: "FRONT", pattern: "TR68", cif: 61.61 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "6.50-16", ply: "8PR", group: "FRONT", pattern: "TR68", cif: 44.99 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "5.50-16", ply: "6PR", group: "FRONT", pattern: "TR68", cif: 39.66 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "6.00-16", ply: "6PR", group: "FRONT", pattern: "TR68", cif: 42.57 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "6.00-19", ply: "6PR", group: "FRONT", pattern: "TR68", cif: 44.62 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "7.50-16", ply: "6PR", group: "FRONT", pattern: "TR68", cif: 50.88 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "7.50-16", ply: "8PR", group: "FRONT", pattern: "TR68", cif: 79.35 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "7.50-18", ply: "8PR", group: "FRONT", pattern: "TR68", cif: 91.35 }, // you had two rows; keep the higher or duplicate both if needed</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Trailer / Implement</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ size: "7.50-16", ply: "12PR", group: "TRAILER", pattern: "OK200", cif: 130.32 }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">/**</p>
+<p class="p1"><span class="Apple-converted-space"> </span>* Competitor listings</p>
+<p class="p1"><span class="Apple-converted-space"> </span>* You can paste more rows anytime.</p>
+<p class="p1"><span class="Apple-converted-space"> </span>* dealerNet is already Retail*0.75 (your 25% down conversion).</p>
+<p class="p1"><span class="Apple-converted-space"> </span>*/</p>
+<p class="p1">const competitorPoints = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 9.5-24 (BKT)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:294.67 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:176.36 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:329.22 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:188.29 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:274.28 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:273.53 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 9.5-24 (Petlas)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:157.52 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"9.5-24", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:233.63 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 11.2-24 (BKT)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:311.99 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:190.23 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:249.37 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 11.2-24 (Petlas)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:262.49 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:256.36 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"11.2-24", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:223.91 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 12.4-28</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"12.4-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:441.99 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"12.4-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:342.93 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"12.4-28", ply:"8PR", group:"REAR", pattern:"TA-300", dealerNet:236.15 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"12.4-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:185.60 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 13.6-28</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"13.6-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:370.59 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"13.6-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:325.37 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"13.6-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:222.59 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"13.6-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:422.99 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"13.6-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:384.74 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 14.9-28</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"14.9-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:443.99 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"14.9-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:280.52 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"14.9-28", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:528.74 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"14.9-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:473.34 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"14.9-28", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:426.77 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 16.9-30</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:492.56 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:506.06 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TR-171", dealerNet:713.25 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:622.50 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:486.71 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"16.9-30", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:549.74 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 18.4-30 (8PR)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:689.21 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:512.39 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:853.51 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TR-135", dealerNet:718.49 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:431.24 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"18.4-30", ply:"8PR", group:"REAR", pattern:"TA60", dealerNet:595.49 },</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 18.4-30 (14PR)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"Petlas", size:"18.4-30", ply:"14PR", group:"REAR", pattern:"TA-300", dealerNet:456.92 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"14PR", group:"REAR", pattern:"TR-135", dealerNet:783.11 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"14PR", group:"REAR", pattern:"TR-135", dealerNet:698.09 },</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{ brand:"BKT", size:"18.4-30", ply:"14PR", group:"REAR", pattern:"TR-135", dealerNet:904.49 },</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>END EDIT AREA</p>
+<p class="p1"><span class="Apple-converted-space">   </span>========================================================= */</p>
+<p class="p2"><br></p>
+<p class="p1">const dealerMargin = 0.25;</p>
+<p class="p1">const retailFromDealerNet = (dn) =&gt; dn / (1 - dealerMargin);</p>
+<p class="p1">const fmt = (n) =&gt; (n==null || Number.isNaN(n)) ? "–" : n.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});</p>
+<p class="p2"><br></p>
+<p class="p1">function keyOf(row){ return `${row.size}__${row.ply}`; }</p>
+<p class="p2"><br></p>
+<p class="p1">function summarize(view){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const costs = ourCosts.filter(r =&gt; view==="ALL" ? true : r.group===view);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const points = competitorPoints.filter(r =&gt; view==="ALL" ? true : r.group===view);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// market stats per (size,ply)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const map = new Map();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const p of points){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const k = keyOf(p);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!map.has(k)) map.set(k, { size:p.size, ply:p.ply, group:p.group, values:[], brands:new Set() });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>map.get(k).values.push(p.dealerNet);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>map.get(k).brands.add(p.brand);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// merge with our cost rows (even if no market points)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const c of costs){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const k = keyOf(c);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const m = map.get(k);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const vals = m?.values ?? [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const min = vals.length ? Math.min(...vals) : null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const max = vals.length ? Math.max(...vals) : null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const avg = vals.length ? vals.reduce((a,b)=&gt;a+b,0)/vals.length : null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const marginVsMin = (min!=null) ? (min - c.cif) / min : null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rows.push({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>size:c.size, ply:c.ply, group:c.group, our:c.cif,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>marketMin:min, marketMax:max, marketAvg:avg,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>marginVsMin</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// sort: rear/front/trailer then by rim-ish numeric</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const groupOrder = { REAR:1, FRONT:2, TRAILER:3 };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rows.sort((a,b)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ga = groupOrder[a.group] ?? 9, gb = groupOrder[b.group] ?? 9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (ga!==gb) return ga-gb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// simple numeric sort by last number in size</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ra = parseFloat((a.size.split("-")[1]||"0").replace(/[^\d.]/g,"")) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rb = parseFloat((b.size.split("-")[1]||"0").replace(/[^\d.]/g,"")) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (ra!==rb) return ra-rb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return a.size.localeCompare(b.size);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return { rows, points };</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let chart;</p>
+<p class="p1">let currentTab = "BAND"; // BAND | SCATTER</p>
+<p class="p1">let currentView = "ALL";</p>
+<p class="p2"><br></p>
+<p class="p1">function buildBandChart(rows){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const labels = rows.map(r =&gt; `${r.size} ${r.ply}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mins = rows.map(r =&gt; r.marketMin ?? 0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ranges = rows.map(r =&gt; (r.marketMin!=null &amp;&amp; r.marketMax!=null) ? (r.marketMax - r.marketMin) : 0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const our = rows.map(r =&gt; r.our);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// y max: include market max and our max</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ymax = Math.max(</p>
+<p class="p1"><span class="Apple-converted-space">    </span>...rows.map(r =&gt; (r.marketMax ?? r.our ?? 0)),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>0</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>type: "bar",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>labels,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>datasets: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// invisible offset (market min)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>label: "Market Min (offset)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>data: mins,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>backgroundColor: "rgba(0,0,0,0)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderColor: "rgba(0,0,0,0)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stack: "market"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// visible band (max-min)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>label: "Market band (min→max dealer net)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>data: ranges,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>backgroundColor: "rgba(122,162,255,.25)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderColor: "rgba(122,162,255,.55)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderWidth: 1,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderRadius: 8,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stack: "market"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// our CIF scatter overlay (as line dataset with points)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>type: "line",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>label: "Our CIF (Charleston)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>data: our,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderColor: "rgba(61,220,151,.85)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>backgroundColor: "rgba(61,220,151,.85)",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pointRadius: 4,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pointHoverRadius: 6,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tension: 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>borderWidth: 0, // no connecting line</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showLine: false</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>interaction: { mode: "nearest", intersect: false },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend: { labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tooltip: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>callbacks: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>label: (ctx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const idx = ctx.dataIndex;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const r = rows[idx];</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (ctx.dataset.label.startsWith("Market band")){</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Market: ${fmt(r.marketMin)} → ${fmt(r.marketMax)} (Dealer Net)`;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (ctx.dataset.label.startsWith("Our CIF")){</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const m = r.marginVsMin;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const mTxt = (m==null) ? "–" : (m*100).toFixed(1) + "%";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Our CIF: ${fmt(r.our)} | Margin vs Min: ${mTxt}`;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return ctx.dataset.label + ": " + fmt(ctx.parsed.y);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scales: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>x: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stacked: true,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted'), maxRotation: 0, autoSkip: false },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>grid: { color: "rgba(255,255,255,.06)" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>y: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stacked: false,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>beginAtZero: true,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>suggestedMax: ymax * 1.15,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--muted') },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>grid: { color: "rgba(255,255,255,.06)" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: { display: true, text: "USD", color: getComputedStyle(document.documentElement).getPropertyValue('--muted') }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function buildScatterChart(points){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// numeric x positions by (size, ply) ordering</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const keys = Array.from(new Set(points.map(p =&gt; keyOf(p)))).sort((a,b)=&gt;a.localeCompare(b));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const xIndex = new Map(keys.map((k,i)=&gt;[k,i+1]));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const brandSet = Array.from(new Set(points.map(p=&gt;p.brand)));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// build dataset per brand</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const datasets = brandSet.map(brand =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label: brand + " (Dealer Net points)",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data: points.filter(p=&gt;p.brand===brand).map(p=&gt;({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>x: xIndex.get(keyOf(p)),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>y: p.dealerNet,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>_size: p.size, _ply: p.ply, _pattern: p.pattern</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showLine:false,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointRadius:4,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pointHoverRadius:6</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>type: "scatter",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data: { datasets },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>responsive:true,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>maintainAspectRatio:false,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>interaction:{ mode:"nearest", intersect:false },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>plugins:{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>legend:{ labels:{ color: getComputedStyle(document.documentElement).getPropertyValue('--muted') } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tooltip:{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>callbacks:{</p>
+<p class="p1"><span class="Apple-converted-space">            </span>label:(ctx)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const d = ctx.raw;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return `${ctx.dataset.label}: ${fmt(d.y)} | ${d._size} ${d._ply} | ${d._pattern ?? ""}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scales:{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>x:{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title:{ display:true, text:"Size index (ordered by key)", color:getComputedStyle(document.documentElement).getPropertyValue('--muted') },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ticks:{ color:getComputedStyle(document.documentElement).getPropertyValue('--muted') },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>grid:{ color:"rgba(255,255,255,.06)" }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>y:{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title:{ display:true, text:"Dealer Net (USD)", color:getComputedStyle(document.documentElement).getPropertyValue('--muted') },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>ticks:{ color:getComputedStyle(document.documentElement).getPropertyValue('--muted') },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>grid:{ color:"rgba(255,255,255,.06)" },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>beginAtZero:true</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateTable(rows){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tbody = document.getElementById("tableBody");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tbody.innerHTML = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tight = rows.filter(r =&gt; r.marginVsMin!=null &amp;&amp; r.marginVsMin &lt;= 0.15).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const comfort = rows.filter(r =&gt; r.marginVsMin!=null &amp;&amp; r.marginVsMin &gt;= 0.25).length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const margins = rows.map(r =&gt; r.marginVsMin).filter(v =&gt; v!=null);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const avgMargin = margins.length ? (margins.reduce((a,b)=&gt;a+b,0)/margins.length) : null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("kpiCount").textContent = String(rows.length);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("kpiTight").textContent = String(tight);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("kpiComfort").textContent = String(comfort);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("kpiMargin").textContent = avgMargin==null ? "–" : (avgMargin*100).toFixed(1) + "%";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const r of rows){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tr = document.createElement("tr");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const badgeClass =</p>
+<p class="p1"><span class="Apple-converted-space">      </span>r.marginVsMin==null ? "" :</p>
+<p class="p1"><span class="Apple-converted-space">      </span>(r.marginVsMin&gt;=0.25 ? "b-ok" : (r.marginVsMin&lt;=0.15 ? "b-bad" : "b-warn"));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const marginTxt = r.marginVsMin==null ? "–" : (r.marginVsMin*100).toFixed(1) + "%";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tr.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${r.size} ${r.ply}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${r.group}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${r.marketMin==null ? "–" : "$"+fmt(r.marketMin)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${r.marketMax==null ? "–" : "$"+fmt(r.marketMax)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;$${fmt(r.our)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;span class="badge ${badgeClass}"&gt;${marginTxt}&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tbody.appendChild(tr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const { rows, points } = summarize(currentView);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateTable(rows);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx = document.getElementById("mainChart");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (chart) chart.destroy();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentTab === "BAND"){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("chartTitle").textContent = "Market band (min–max dealer net) with Our CIF overlay";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chart = new Chart(ctx, buildBandChart(rows));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("chartTitle").textContent = "All competitor dealer-net points (scatter)";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chart = new Chart(ctx, buildScatterChart(points));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function setTab(tab){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentTab = tab;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tabBand").classList.toggle("active", tab==="BAND");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tabScatter").classList.toggle("active", tab==="SCATTER");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("tabBand").addEventListener("click", ()=&gt;setTab("BAND"));</p>
+<p class="p1">document.getElementById("tabScatter").addEventListener("click", ()=&gt;setTab("SCATTER"));</p>
+<p class="p1">document.getElementById("viewSelect").addEventListener("change", (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentView = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById("exportBtn").addEventListener("click", ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.href = chart.toBase64Image("image/png", 1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stamp = new Date().toISOString().slice(0,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.download = `ag_tire_pricing_${currentTab.toLowerCase()}_${currentView}_${stamp}.png`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.click();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">// first render</p>
+<p class="p1">render();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
